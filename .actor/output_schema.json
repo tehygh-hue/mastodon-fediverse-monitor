@@ -1,0 +1,76 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Mastodon Scraper output",
+  "description": "One clean, normalized record per public Mastodon / Fediverse post. Results are stored in the default dataset and can be exported as JSON, CSV, Excel or HTML.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Posts",
+      "description": "Normalized public posts (one object per post).",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  },
+  "fields": {
+    "id": { "type": "string", "description": "Post ID on the instance that served it." },
+    "uri": { "type": "string", "description": "ActivityPub URI — globally unique, used for cross-instance de-duplication." },
+    "url": { "type": "string", "description": "Public web URL of the post." },
+    "created_at": { "type": "string", "description": "Creation time of the original post (ISO 8601 UTC)." },
+    "edited_at": { "type": ["string", "null"], "description": "Last edit time, if edited." },
+    "language": { "type": ["string", "null"], "description": "Detected ISO 639-1 language code." },
+    "visibility": { "type": ["string", "null"], "description": "public / unlisted / private." },
+    "sensitive": { "type": "boolean", "description": "Content warning flag set by the author." },
+    "spoiler_text": { "type": "string", "description": "Content warning text." },
+    "text": { "type": "string", "description": "Plain-text post body (HTML stripped, line breaks kept)." },
+    "html": { "type": "string", "description": "Original HTML body returned by the API." },
+    "source_type": { "type": "string", "description": "hashtag | account | trending | public_timeline | trending_tag." },
+    "source_value": { "type": "string", "description": "Hashtag, account or timeline name that produced this post." },
+    "source_instance": { "type": "string", "description": "Instance that served the post." },
+    "author": {
+      "type": "object",
+      "description": "Author of the original post.",
+      "properties": {
+        "id": { "type": "string" },
+        "acct": { "type": "string", "description": "user@server address." },
+        "username": { "type": "string" },
+        "display_name": { "type": "string" },
+        "url": { "type": "string" },
+        "followers_count": { "type": "integer" },
+        "following_count": { "type": "integer" },
+        "statuses_count": { "type": "integer" },
+        "bot": { "type": "boolean" },
+        "created_at": { "type": ["string", "null"] }
+      }
+    },
+    "tags": { "type": "array", "description": "Hashtags on the post.", "items": { "type": "string" } },
+    "mentions": { "type": "array", "description": "Mentioned accounts (user@server).", "items": { "type": "string" } },
+    "media": {
+      "type": "array",
+      "description": "Attached media.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "url": { "type": "string" },
+          "preview_url": { "type": ["string", "null"] },
+          "description": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "links": { "type": "array", "description": "External links found in the post (card / URLs).", "items": { "type": "string" } },
+    "stats": {
+      "type": "object",
+      "description": "Engagement counters of the original post.",
+      "properties": {
+        "replies": { "type": "integer" },
+        "reblogs": { "type": "integer" },
+        "favourites": { "type": "integer" },
+        "quotes": { "type": "integer" }
+      }
+    },
+    "is_reply": { "type": "boolean", "description": "True when the post is a reply." },
+    "is_boost": { "type": "boolean", "description": "True when the item was a boost (reblog)." },
+    "boosted_by": { "type": ["string", "null"], "description": "Account that boosted it." },
+    "boosted_at": { "type": ["string", "null"], "description": "Time of the boost." },
+    "collected_at": { "type": "string", "description": "When this Actor collected the record." }
+  }
+}

@@ -1,0 +1,7 @@
+# Local test artifacts and research data are not part of the Actor image.
+test_results/
+tests/
+research/
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,137 @@
+{
+  "actorSpecification": 1,
+  "title": "Mastodon / Fediverse Scraper input",
+  "description": "Choose one or more sources: hashtags, accounts, trending posts and/or the public instance timeline. Everything is fetched from the official public Mastodon REST API (no login, no API key).",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "hashtags": {
+      "title": "Hashtags",
+      "type": "array",
+      "description": "Hashtags to collect from the federated hashtag timeline, without the # (e.g. \"ai\", \"python\", \"climate\").",
+      "editor": "stringList",
+      "default": [],
+      "items": { "type": "string" },
+      "example": ["ai", "python"]
+    },
+    "accounts": {
+      "title": "Accounts",
+      "type": "array",
+      "description": "Mastodon accounts whose public posts should be collected. Use \"user\" (looked up on every instance below) or \"user@server.tld\" (looked up on that server).",
+      "editor": "stringList",
+      "default": [],
+      "items": { "type": "string" },
+      "example": ["Gargron@mastodon.social"]
+    },
+    "instances": {
+      "title": "Instances",
+      "type": "array",
+      "description": "Mastodon-compatible servers to query, e.g. \"mastodon.social\", \"fosstodon.org\". More instances = wider reach. Hashtags, trending and the public timeline are queried on every instance and de-duplicated by post URI.",
+      "editor": "stringList",
+      "default": ["mastodon.social"],
+      "items": { "type": "string" },
+      "example": ["mastodon.social", "fosstodon.org"]
+    },
+    "includeTrending": {
+      "title": "Include trending posts",
+      "type": "boolean",
+      "description": "Also collect the instance's currently trending posts (/api/v1/trends/statuses).",
+      "default": false
+    },
+    "includePublicTimeline": {
+      "title": "Include public timeline",
+      "type": "boolean",
+      "description": "Also collect the instance's public timeline (/api/v1/timelines/public).",
+      "default": false
+    },
+    "localTimelineOnly": {
+      "title": "Public timeline: local posts only",
+      "type": "boolean",
+      "description": "When the public timeline is enabled, keep only posts from users of that instance (local=true). Turn off for the wider federated public timeline.",
+      "default": true
+    },
+    "maxItemsPerSource": {
+      "title": "Max items per source",
+      "type": "integer",
+      "description": "How many posts to pull for each hashtag / account / timeline, before filters. Trending is capped by the server at 20. Each API page returns up to 40 posts.",
+      "default": 40,
+      "minimum": 1,
+      "maximum": 400
+    },
+    "languages": {
+      "title": "Languages",
+      "type": "array",
+      "description": "Keep only posts detected in these ISO 639-1 languages (e.g. \"en\", \"de\", \"ja\"). Leave empty to keep all languages, including unknown.",
+      "editor": "stringList",
+      "default": [],
+      "items": { "type": "string" }
+    },
+    "minFavourites": {
+      "title": "Min favourites",
+      "type": "integer",
+      "description": "Drop posts with fewer favourites than this.",
+      "default": 0,
+      "minimum": 0
+    },
+    "minReblogs": {
+      "title": "Min boosts",
+      "type": "integer",
+      "description": "Drop posts with fewer boosts than this.",
+      "default": 0,
+      "minimum": 0
+    },
+    "minReplies": {
+      "title": "Min replies",
+      "type": "integer",
+      "description": "Drop posts with fewer replies than this.",
+      "default": 0,
+      "minimum": 0
+    },
+    "onlyWithMedia": {
+      "title": "Only posts with media",
+      "type": "boolean",
+      "description": "Keep only posts that have at least one attached image, video, audio or GIF.",
+      "default": false
+    },
+    "includeReplies": {
+      "title": "Include replies",
+      "type": "boolean",
+      "description": "Keep replies to other posts.",
+      "default": true
+    },
+    "includeBoosts": {
+      "title": "Include boosts (reblogs)",
+      "type": "boolean",
+      "description": "Keep boosts. The original post is emitted with is_boost=true and boosted_by / boosted_at filled in.",
+      "default": true
+    },
+    "excludeBots": {
+      "title": "Exclude bot accounts",
+      "type": "boolean",
+      "description": "Drop posts authored by accounts marked as bots.",
+      "default": false
+    },
+    "since": {
+      "title": "Since (date)",
+      "type": "string",
+      "description": "Only keep posts created on or after this date/time (ISO 8601, e.g. \"2026-12-01\" or \"2026-12-01T09:00:00Z\").",
+      "editor": "textfield",
+      "default": ""
+    },
+    "onlyNew": {
+      "title": "Only new since the previous run",
+      "type": "boolean",
+      "description": "Skip posts already delivered by an earlier run of this Actor (tracked by post URI in the run's default key-value store). Ideal for scheduled monitoring: each run pushes only fresh posts.",
+      "default": false
+    },
+    "requestDelaySecs": {
+      "title": "Delay between requests (seconds)",
+      "type": "number",
+      "description": "Pause between Mastodon API calls to stay well inside each server's rate limits. 0.3–1 second is polite; servers answering 429 are backed off automatically.",
+      "default": 0.35,
+      "minimum": 0,
+      "maximum": 10
+    }
+  },
+  "required": []
+}

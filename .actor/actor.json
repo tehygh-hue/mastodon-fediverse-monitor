@@ -1,0 +1,26 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "mastodon-fediverse-scraper",
+  "title": "Mastodon Scraper — Hashtags, Accounts, Trends & Fediverse Monitor",
+  "description": "Extract public Mastodon / Fediverse posts by hashtag, account, trending or instance timeline from one or many Mastodon-compatible servers. One clean schema, cross-instance dedupe, filters (language, engagement, media, replies, boosts) and incremental 'only new' monitoring. Uses only the official public Mastodon REST API — no login, no cookies, no API key.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start",
+    "generatedBy": "handoff-apify-actor-01"
+  },
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 600,
+    "memoryMbytes": 512
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024
+}

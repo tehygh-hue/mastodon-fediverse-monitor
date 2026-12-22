@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Posts",
+      "transformation": {
+        "fields": [
+          "created_at",
+          "source_type",
+          "source_value",
+          "source_instance",
+          "author.acct",
+          "text",
+          "language",
+          "stats.favourites",
+          "stats.reblogs",
+          "stats.replies",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "created_at": { "label": "Created", "format": "date" },
+          "source_type": { "label": "Source" },
+          "source_value": { "label": "Query" },
+          "source_instance": { "label": "Instance" },
+          "author.acct": { "label": "Author" },
+          "text": { "label": "Text" },
+          "language": { "label": "Lang" },
+          "stats.favourites": { "label": "Favs", "format": "number" },
+          "stats.reblogs": { "label": "Boosts", "format": "number" },
+          "stats.replies": { "label": "Replies", "format": "number" },
+          "url": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}
