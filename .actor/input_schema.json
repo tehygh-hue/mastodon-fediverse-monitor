@@ -1,5 +1,4 @@
 {
-  "actorSpecification": 1,
   "title": "Mastodon / Fediverse Scraper input",
   "description": "Choose one or more sources: hashtags, accounts, trending posts and/or the public instance timeline. Everything is fetched from the official public Mastodon REST API (no login, no API key).",
   "type": "object",
@@ -11,8 +10,13 @@
       "description": "Hashtags to collect from the federated hashtag timeline, without the # (e.g. \"ai\", \"python\", \"climate\").",
       "editor": "stringList",
       "default": [],
-      "items": { "type": "string" },
-      "example": ["ai", "python"]
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "ai",
+        "python"
+      ]
     },
     "accounts": {
       "title": "Accounts",
@@ -20,17 +24,28 @@
       "description": "Mastodon accounts whose public posts should be collected. Use \"user\" (looked up on every instance below) or \"user@server.tld\" (looked up on that server).",
       "editor": "stringList",
       "default": [],
-      "items": { "type": "string" },
-      "example": ["Gargron@mastodon.social"]
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Gargron@mastodon.social"
+      ]
     },
     "instances": {
       "title": "Instances",
       "type": "array",
       "description": "Mastodon-compatible servers to query, e.g. \"mastodon.social\", \"fosstodon.org\". More instances = wider reach. Hashtags, trending and the public timeline are queried on every instance and de-duplicated by post URI.",
       "editor": "stringList",
-      "default": ["mastodon.social"],
-      "items": { "type": "string" },
-      "example": ["mastodon.social", "fosstodon.org"]
+      "default": [
+        "mastodon.social"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "mastodon.social",
+        "fosstodon.org"
+      ]
     },
     "includeTrending": {
       "title": "Include trending posts",
@@ -64,7 +79,9 @@
       "description": "Keep only posts detected in these ISO 639-1 languages (e.g. \"en\", \"de\", \"ja\"). Leave empty to keep all languages, including unknown.",
       "editor": "stringList",
       "default": [],
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
     "minFavourites": {
       "title": "Min favourites",
