@@ -36,9 +36,12 @@ STATE_STORE_NAME = "mastodon-monitor-state"  # named (global) store -> survives 
 MAX_SEEN_URIS = 20000
 RETRY_ATTEMPTS = 4
 
-# Apify pay-per-event: when the Actor is configured with a PPE event named in
-# PPE_EVENT_NAME, every pushed dataset item is billed under that event.
-PPE_EVENT_NAME = (os.environ.get("PPE_EVENT_NAME") or "").strip() or None
+# Apify pay-per-event: when the Actor is configured with a custom PPE event named in
+# PPE_EVENT_NAME, every pushed dataset item is billed under that event. Synthetic
+# Apify events (apify-*) such as apify-default-dataset-item are charged automatically
+# by the SDK and must NOT be passed as charged_event_name (the SDK raises ValueError).
+_PPE_ENV = (os.environ.get("PPE_EVENT_NAME") or "").strip()
+PPE_EVENT_NAME = _PPE_ENV if _PPE_ENV and not _PPE_ENV.startswith("apify-") else None
 
 _BR_RE = re.compile(r"<\s*br\s*/?\s*>", re.IGNORECASE)
 _BLOCK_END_RE = re.compile(r"</\s*(p|div|li|blockquote|h[1-6])\s*>", re.IGNORECASE)
